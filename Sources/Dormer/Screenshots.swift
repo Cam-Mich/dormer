@@ -19,7 +19,7 @@ enum Screenshots {
             }
             await shoot("add-steam", AddSheet().environmentObject(library), folder)
             await shoot("add-program", AddSheet(installer: URL(fileURLWithPath: "/tmp/ExampleSetup.exe")).environmentObject(library), folder)
-            if let space = library.spaces.first { await shoot("settings", SpaceSettings(space: space).environmentObject(library), folder) }
+            if let space = library.spaces.first(where: \.hasSteam) ?? library.spaces.first { await shoot("settings", SpaceSettings(space: space).environmentObject(library), folder) }
             await shoot("setup", SetupSheet().environmentObject(setup { $0.progress = .init(stage: .installBasics, detail: "This takes about three minutes.") }), folder)
             await shoot("setup-download", SetupSheet().environmentObject(setup { $0.progress = .init(stage: .download, fraction: 0.4) }), folder)
             await shoot("failed", SetupSheet().environmentObject(setup { $0.error = DormerError("Steam didn't install properly. Check your internet connection and try again.", log: URL(fileURLWithPath: "/tmp/x")) }), folder)
